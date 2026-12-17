@@ -16,9 +16,43 @@ def env_bool(name, default=False):
     return os.environ.get(name, str(default)).lower() in ("1", "true", "yes", "on")
 
 
+def _read_root_env():
+    """Read key=value pairs from the repo-root .env if present (in case backend/.env has stale overrides)."""
+    root_env = BASE_DIR.parent.parent / ".env"
+    vals = {}
+    if not root_env.is_file():
+        return vals
+    for line in root_env.read_text(encoding="utf-8", errors="ignore").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        vals[k.strip()] = v.strip().strip('"').strip("'")
+    return vals
+
+
+_ROOT_ENV = _read_root_env()
+
+
+def _csv_env(*keys, default=""):
+    items = []
+    for k in keys:
+        for raw in (os.environ.get(k, ""), _ROOT_ENV.get(k, "")):
+            for part in raw.split(","):
+                part = part.strip()
+                if part and part not in items:
+                    items.append(part)
+    if not items and default:
+        items = [p.strip() for p in default.split(",") if p.strip()]
+    return items
+
+
 def secret_key():
-    if os.environ.get("DJANGO_SECRET_KEY"):
-        return os.environ["DJANGO_SECRET_KEY"]
+    for k in ("DJANGO_SECRET_KEY", "SECRET_KEY"):
+        if os.environ.get(k):
+            return os.environ[k]
+        if _ROOT_ENV.get(k):
+            return _ROOT_ENV[k]
     f = DATA_DIR / "django-secret.key"
     if not f.exists():
         import secrets
@@ -32,9 +66,28 @@ def secret_key():
 
 
 SECRET_KEY = secret_key()
-DEBUG = env_bool("DJANGO_DEBUG", True)
-ALLOWED_HOSTS = [h.strip() for h in os.environ.get("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",") if h.strip()]
-CSRF_TRUSTED_ORIGINS = [o.strip() for o in os.environ.get("CSRF_TRUSTED_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",") if o.strip()]
+if "DJANGO_DEBUG" in os.environ:
+    DEBUG = env_bool("DJANGO_DEBUG", True)
+elif "DEBUG" in os.environ:
+    DEBUG = env_bool("DEBUG", True)
+elif "DJANGO_DEBUG" in _ROOT_ENV:
+    DEBUG = _ROOT_ENV["DJANGO_DEBUG"].lower() in ("1", "true", "yes", "on")
+elif "DEBUG" in _ROOT_ENV:
+    DEBUG = _ROOT_ENV["DEBUG"].lower() in ("1", "true", "yes", "on")
+else:
+    DEBUG = True
+
+ALLOWED_HOSTS = _csv_env("ALLOWED_HOSTS", "DJANGO_ALLOWED_HOSTS", default="localhost,127.0.0.1")
+for _host in ("localhost", "127.0.0.1", "vault.bizentrix.com"):
+    if _host not in ALLOWED_HOSTS:
+        ALLOWED_HOSTS.append(_host)
+
+CSRF_TRUSTED_ORIGINS = _csv_env("CSRF_TRUSTED_ORIGINS", default="http://localhost:5173,http://127.0.0.1:5173")
+for _host in ALLOWED_HOSTS:
+    if _host not in ("localhost", "127.0.0.1", "*") and not _host.startswith("."):
+        _origin = f"https://{_host}"
+        if _origin not in CSRF_TRUSTED_ORIGINS:
+            CSRF_TRUSTED_ORIGINS.append(_origin)
 
 INSTALLED_APPS = [
     "django.contrib.admin",
