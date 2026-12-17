@@ -1,0 +1,23 @@
+[Unit]
+Description=Endpoint Manager sync server
+After=network.target
+
+[Service]
+Type=simple
+User=endpointmgr
+WorkingDirectory=/opt/endpoint-manager/server
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=3
+Environment=PORT=8787
+Environment=HOST=127.0.0.1
+Environment=DATA_DIR=/var/lib/endpoint-manager
+# Change this! Give it only to people who should be able to create accounts.
+Environment=INVITE_CODE=CHANGE-ME-to-a-long-random-code
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/endpoint-manager
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,13 @@
+{
+  "name": "endpoint-manager-sync-server",
+  "version": "1.0.0",
+  "description": "Encrypted vault sync server for the Endpoint Manager browser extension",
+  "type": "module",
+  "main": "server.js",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}

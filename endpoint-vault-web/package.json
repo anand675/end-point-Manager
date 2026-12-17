@@ -1,0 +1,11 @@
+{
+  "name": "endpoint-vault",
+  "version": "1.0.0",
+  "description": "Role-based web application to manage application endpoints and logins, with one-click open & autofill",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server/server.js"
+  }
+}

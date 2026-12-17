@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "Endpoint Manager",
+  "version": "1.3.0",
+  "description": "Manage your application endpoints, usernames and passwords in an encrypted vault, and open + autofill them in one click.",
+  "action": {
+    "default_title": "Endpoint Manager",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "storage",
+    "tabs",
+    "scripting",
+    "alarms",
+    "webRequest",
+    "webRequestAuthProvider",
+    "favicon"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "fill-current-tab": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+L"
+      },
+      "description": "Fill the matching login on the current page"
+    }
+  }
+}

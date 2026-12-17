@@ -1,0 +1,16 @@
+[Unit]
+Description=Endpoint Vault (Django + gunicorn)
+After=network.target
+
+[Service]
+User=endpointvault
+Group=endpointvault
+WorkingDirectory=/opt/endpoint-vault/backend
+EnvironmentFile=/opt/endpoint-vault/.env
+ExecStart=/opt/endpoint-vault/backend/.venv/bin/gunicorn config.wsgi:application --bind 127.0.0.1:8000 --workers 3 --access-logfile -
+Restart=always
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Endpoint Vault Helper",
+  "version": "1.0.0",
+  "description": "Fills logins when you click \"Open & sign in\" in your Endpoint Vault web app. Stores no passwords.",
+  "background": { "service_worker": "background.js" },
+  "permissions": ["storage", "tabs", "webRequest", "webRequestAuthProvider"],
+  "host_permissions": ["<all_urls>"],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ]
+}

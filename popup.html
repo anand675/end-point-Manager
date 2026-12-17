@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Endpoint Manager</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <!-- SVG icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="currentColor" opacity=".18"/><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><rect x="9" y="10.5" width="6" height="5" rx="1" fill="currentColor"/><path d="M10.2 10.5V9a1.8 1.8 0 0 1 3.6 0v1.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M8 11V7a4 4 0 0 1 8 0v4" fill="none" stroke="currentColor" stroke-width="1.9"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4 21a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="m13.5 6.5 4 4" stroke="currentColor" stroke-width="1.9"/></symbol>
+    <symbol id="i-open" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.9"/></symbol>
+    <symbol id="i-dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/><circle cx="16" cy="16" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="16" cy="8" r="1.4" fill="currentColor"/><circle cx="8" cy="16" r="1.4" fill="currentColor"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M5 15V5a1 1 0 0 1 1-1h9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" fill="currentColor"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v6M12 16.5v.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo"><svg><use href="#i-shield"/></svg></div>
+      <div>
+        <div class="brand-name">Endpoint Manager</div>
+        <div class="brand-sub" id="brandSub">Secure login vault</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="btnFull" class="icon-btn" title="Open full-page dashboard"><svg><use href="#i-expand"/></svg></button>
+      <button id="btnSettings" class="icon-btn hidden" title="Settings"><svg><use href="#i-gear"/></svg></button>
+      <button id="btnLock" class="icon-btn hidden" title="Lock vault"><svg><use href="#i-lock"/></svg></button>
+    </div>
+  </header>
+
+  <div id="toast" class="toast hidden" role="status"><svg class="toast-icon"><use href="#i-check"/></svg><span></span></div>
+
+  <!-- First run: create master password -->
+  <section id="viewSetup" class="view auth-view hidden">
+    <div class="auth-card">
+      <div class="auth-icon"><svg><use href="#i-shield"/></svg></div>
+      <h1>Create your vault</h1>
+      <p class="muted">Choose a master password. It encrypts every endpoint, username and password you save on this computer.</p>
+      <form id="formSetup">
+        <label class="field">
+          <span>Master password</span>
+          <input type="password" id="setupPw" minlength="8" required autocomplete="new-password" placeholder="At least 8 characters" />
+        </label>
+        <div class="strength"><div class="strength-bar"><i id="setupStrengthBar"></i></div><span id="setupStrengthText" class="muted"></span></div>
+        <label class="field">
+          <span>Confirm password</span>
+          <input type="password" id="setupPw2" minlength="8" required autocomplete="new-password" />
+        </label>
+        <div class="callout warn"><svg><use href="#i-alert"/></svg><span>This password can't be recovered. If you forget it, the saved logins are lost.</span></div>
+        <button type="submit" class="btn primary block">Create vault</button>
+      </form>
+      <details class="disclosure">
+        <summary>Restore from a backup file instead</summary>
+        <label class="field"><span>Backup file</span><input type="file" id="setupImportFile" accept=".json,application/json" /></label>
+        <label class="field"><span>Backup's master password</span><input type="password" id="setupImportPw" /></label>
+        <button id="btnSetupImport" type="button" class="btn block">Restore backup</button>
+      </details>
+    </div>
+  </section>
+
+  <!-- Locked -->
+  <section id="viewUnlock" class="view auth-view hidden">
+    <div class="auth-card">
+      <div class="auth-icon"><svg><use href="#i-lock"/></svg></div>
+      <h1>Welcome back</h1>
+      <p class="muted">Enter your master password to unlock your endpoints.</p>
+      <form id="formUnlock">
+        <label class="field">
+          <span>Master password</span>
+          <input type="password" id="unlockPw" required autocomplete="current-password" autofocus />
+        </label>
+        <button type="submit" class="btn primary block" id="btnUnlock">Unlock</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- List -->
+  <section id="viewList" class="view hidden">
+    <div id="stats" class="stats"></div>
+    <div class="toolbar">
+      <div class="search">
+        <svg><use href="#i-search"/></svg>
+        <input type="search" id="search" placeholder="Search name, URL or username…" autocomplete="off" />
+        <kbd id="searchKbd">/</kbd>
+      </div>
+      <button id="btnAdd" class="btn primary"><svg><use href="#i-plus"/></svg><span>Add</span></button>
+    </div>
+    <div id="chips" class="chips"></div>
+    <div id="matchBar" class="match-bar hidden"></div>
+    <ul id="list" class="list"></ul>
+    <div id="empty" class="empty hidden">
+      <div class="empty-art"><svg><use href="#i-shield"/></svg></div>
+      <h2>No endpoints yet</h2>
+      <p class="muted">Save an application's URL, username and password once. After that, one click opens it and signs you in.</p>
+      <button id="btnAddEmpty" class="btn primary"><svg><use href="#i-plus"/></svg><span>Add your first endpoint</span></button>
+    </div>
+    <p id="noMatch" class="muted center hidden">No endpoints match your search.</p>
+  </section>
+
+  <!-- Add / edit -->
+  <section id="viewEdit" class="view hidden">
+    <div class="page-head">
+      <button type="button" class="icon-btn" id="btnEditBack" title="Back"><svg><use href="#i-back"/></svg></button>
+      <h2 id="editTitle">Add endpoint</h2>
+    </div>
+    <form id="formEdit" class="card form-card">
+      <div class="grid-2">
+        <label class="field"><span>Name <b class="req">*</b></span><input id="fName" required placeholder="e.g. Tiles – Admin portal" /></label>
+        <label class="field"><span>Group / environment</span><input id="fGroup" list="groupList" placeholder="Production, UAT, Dev…" /></label>
+      </div>
+      <datalist id="groupList"></datalist>
+      <label class="field">
+        <span>Endpoint URL <b class="req">*</b></span>
+        <input id="fUrl" required placeholder="https://app.example.com/login" />
+      </label>
+      <button type="button" id="btnUseTab" class="link-btn">Use the current tab's address</button>
+      <div class="grid-2">
+        <label class="field"><span>Username</span><input id="fUser" autocomplete="off" placeholder="admin" /></label>
+        <label class="field">
+          <span>Password</span>
+          <div class="input-group">
+            <input id="fPass" type="password" autocomplete="new-password" />
+            <button type="button" id="btnShowPw" class="ig-btn" title="Show / hide"><svg><use href="#i-eye"/></svg></button>
+            <button type="button" id="btnGenPw" class="ig-btn" title="Generate a strong password"><svg><use href="#i-dice"/></svg></button>
+          </div>
+          <div class="strength small"><div class="strength-bar"><i id="pwStrengthBar"></i></div><span id="pwStrengthText" class="muted"></span></div>
+        </label>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="fAutoSubmit" />
+        <span class="slider"></span>
+        <span><b>Sign in automatically</b><br /><span class="muted">Clicks the login button after filling</span></span>
+      </label>
+      <details class="disclosure">
+        <summary>Advanced</summary>
+        <label class="field">
+          <span>Also fill on these domains</span>
+          <input id="fExtraHosts" placeholder="login.microsoftonline.com, sso.example.com" />
+          <small class="muted">Comma separated. Use this when the app sends you to another domain to sign in (SSO).</small>
+        </label>
+      </details>
+      <label class="field"><span>Notes</span><textarea id="fNotes" rows="2" placeholder="Optional"></textarea></label>
+      <div class="form-actions">
+        <button type="button" id="btnDelete" class="btn danger hidden">Delete</button>
+        <span class="spacer"></span>
+        <button type="button" id="btnCancel" class="btn">Cancel</button>
+        <button type="submit" class="btn primary">Save endpoint</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Settings -->
+  <section id="viewSettings" class="view hidden">
+    <div class="page-head">
+      <button type="button" class="icon-btn" id="btnBack" title="Back"><svg><use href="#i-back"/></svg></button>
+      <h2>Settings</h2>
+    </div>
+
+    <div class="card">
+      <h3>Security</h3>
+      <label class="field">
+        <span>Lock automatically after (minutes)</span>
+        <div class="inline">
+          <input type="number" id="sAutoLock" min="0" max="1440" />
+          <button id="btnSaveSettings" class="btn primary">Save</button>
+        </div>
+        <small class="muted">0 = stay unlocked until the browser closes.</small>
+      </label>
+    </div>
+
+    <div class="card">
+      <h3>Backup &amp; restore</h3>
+      <p class="muted">Data is stored only in this browser. Removing the extension deletes it, so <b>export a backup regularly</b> and keep it in OneDrive or another safe place. The backup file stays encrypted with your master password.</p>
+      <div id="lastBackup" class="muted small-note"></div>
+      <div class="btn-row">
+        <button id="btnExport" class="btn primary"><svg><use href="#i-download"/></svg><span>Export encrypted backup</span></button>
+        <button id="btnExportCsv" class="btn" title="Unencrypted! Handle with care."><svg><use href="#i-download"/></svg><span>Export CSV (plain text)</span></button>
+      </div>
+      <label class="file-drop">
+        <svg><use href="#i-upload"/></svg>
+        <span><b>Import from CSV</b><br /><span class="muted">Columns: name, group, url, username, password, notes</span></span>
+        <input type="file" id="importCsv" accept=".csv,text/csv" />
+      </label>
+    </div>
+
+    <div class="card">
+      <h3>Change master password</h3>
+      <form id="formChangePw">
+        <label class="field"><span>Current password</span><input type="password" id="cpOld" required /></label>
+        <div class="grid-2">
+          <label class="field"><span>New password</span><input type="password" id="cpNew" minlength="8" required /></label>
+          <label class="field"><span>Confirm new password</span><input type="password" id="cpNew2" minlength="8" required /></label>
+        </div>
+        <button type="submit" class="btn">Change password</button>
+      </form>
+    </div>
+    <p class="muted center version" id="version"></p>
+  </section>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

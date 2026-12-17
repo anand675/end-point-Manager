@@ -1,0 +1,19 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "endpoint-vault-django",
+      "runtimeExecutable": "endpoint-vault-django/backend/.venv/Scripts/python.exe",
+      "runtimeArgs": ["endpoint-vault-django/backend/manage.py", "runserver", "127.0.0.1:8000", "--noreload"],
+      "env": { "DATA_DIR": "C:/Users/Admin/AppData/Local/Temp/claude/s/232674435803/scratchpad/dj-data" },
+      "port": 8000
+    },
+    {
+      "name": "endpoint-vault",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["--disable-warning=ExperimentalWarning", "endpoint-vault-web/server/server.js"],
+      "env": { "PORT": "8080", "DATA_DIR": "C:/Users/Admin/AppData/Local/Temp/claude/s/232674435803/scratchpad/ev-data" },
+      "port": 8080
+    }
+  ]
+}
